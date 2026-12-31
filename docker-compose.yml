@@ -1,0 +1,25 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    container_name: product-inventory
+    ports:
+      - "8180:8000"
+    volumes:
+      - .:/var/www/html
+    environment:
+      XDEBUG_MODE: ${XDEBUG_MODE:-debug}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  node:
+    image: node:22-alpine
+    profiles: ["tools"]
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
